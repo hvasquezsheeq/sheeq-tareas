@@ -118,7 +118,8 @@
   th { background: var(--surface2); padding: 12px 14px; text-align: left; font-family: 'Syne',sans-serif; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; }
   th:hover { color: var(--accent); }
   th.sorted { color: var(--accent); }
-  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; white-space: nowrap; }
+  td.wrap { white-space: normal; word-break: break-word; min-width: 180px; max-width: 280px; line-height: 1.5; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: rgba(79,255,176,.03); }
 
@@ -690,12 +691,12 @@ function renderTable() {
     const dis = readOnly;
     const proyectoCell = dis ? `<td>${esc(t.proyecto)}</td>` : `<td>${makeSelect(t.id,'proyecto',PROYECTOS,t.proyecto)}</td>`;
     const tipoCell     = dis ? `<td><span class="tipo-badge tipo-${(t.tipo||'tarea').toLowerCase()}">${t.tipo||'TAREA'}</span></td>` : `<td>${makeSelect(t.id,'tipo',TIPOS,t.tipo)}</td>`;
-    const actCell      = dis ? `<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis">${esc(t.actividad)}</td>`
-                             : `<td contenteditable="true" onblur="inlineEdit(${t.id},'actividad',this)" style="max-width:180px" title="Clic para editar">${esc(t.actividad)}</td>`;
+    const actCell      = dis ? `<td class="wrap">${esc(t.actividad)}</td>`
+                             : `<td class="wrap" contenteditable="true" onblur="inlineEdit(${t.id},'actividad',this)" title="Clic para editar">${esc(t.actividad)}</td>`;
     const ahoraCell    = dis ? `<td>${ahoraDisplay(t.ahora)}</td>` : `<td>${makeSelect(t.id,'ahora',AHORA_OPTS,t.ahora)}</td>`;
     const estadoCell   = `<td><span class="${badgeClass(t.estado)}${dis?'':' status-badge'}" ${dis?'':` onclick="cycleStatus(${t.id})" title="Clic para cambiar"`}>${t.estado}</span></td>`;
-    const comCell      = dis ? `<td style="max-width:160px;overflow:hidden;text-overflow:ellipsis">${esc(t.comentario)}</td>`
-                             : `<td contenteditable="true" onblur="inlineEdit(${t.id},'comentario',this)" style="max-width:160px" title="Clic para editar">${esc(t.comentario)}</td>`;
+    const comCell      = dis ? `<td class="wrap">${esc(t.comentario)}</td>`
+                             : `<td class="wrap" contenteditable="true" onblur="inlineEdit(${t.id},'comentario',this)" title="Clic para editar">${esc(t.comentario)}</td>`;
     const fechaCell    = od ? `<td class="overdue-date"><span class="overdue-mark">⚠</span>${t.fechaFin}</td>` : `<td>${t.fechaFin||'—'}</td>`;
     const actionsCell  = dis ? '<td style="display:none"></td>'
       : `<td><div class="row-actions">
